@@ -15,7 +15,6 @@ export function showFormError(text) {
 }
 
 export function renderTasks(tasks, onToggle, onDelete) {
-  // Count completed tasks
   let done = 0;
   for (let i = 0; i < tasks.length; i++) {
     if (tasks[i].completed) {
@@ -24,17 +23,14 @@ export function renderTasks(tasks, onToggle, onDelete) {
   }
   taskCount.textContent = done + " of " + tasks.length + " completed";
 
-  // Handle empty list
   if (tasks.length === 0) {
-    showMessage("No tasks yet. Add one above!");
+    showMessage("No tasks yet. Add one from the panel!");
     return;
   }
 
-  // Hide status message and clear old list
   statusMsg.style.display = "none";
   taskList.innerHTML = "";
 
-  // Build each task row
   for (let i = 0; i < tasks.length; i++) {
     const task = tasks[i];
 

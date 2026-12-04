@@ -10,7 +10,6 @@ function updateScreen() {
   renderTasks(tasks, toggleTask, deleteTask);
 }
 
-// 1. Add a task
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
@@ -35,7 +34,6 @@ input.addEventListener("input", function () {
   showFormError("");
 });
 
-// 2. Mark complete or incomplete
 function toggleTask(id) {
   for (let i = 0; i < tasks.length; i++) {
     if (tasks[i].id === id) {
@@ -45,7 +43,6 @@ function toggleTask(id) {
   updateScreen();
 }
 
-// 3. Delete a task
 function deleteTask(id) {
   const newList = [];
   for (let i = 0; i < tasks.length; i++) {
@@ -57,7 +54,6 @@ function deleteTask(id) {
   updateScreen();
 }
 
-// 4. Load tasks when the page opens
 async function loadApp() {
   showMessage("Loading tasks...");
 

@@ -3,24 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>To-Do App</title>
+  <title>Task Board — CSE-2340</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="box">
-    <div class="header">
-      <h1>My Tasks</h1>
-      <span id="task-count" class="badge">0 of 0 completed</span>
-    </div>
+  <div class="workspace">
+    <aside class="sidebar-panel">
+      <h1>Task Board</h1>
+      <p class="subtitle">CSE-2340 To-Do Manager</p>
 
-    <form id="task-form">
-      <input type="text" id="task-input" placeholder="Enter a task..." />
-      <button type="submit">Add</button>
-    </form>
-    <p id="form-error" class="error-text"></p>
+      <div class="stats-card">
+        <span class="stats-label">Progress</span>
+        <span id="task-count" class="badge">0 of 0 completed</span>
+      </div>
 
-    <p id="status-msg" class="status-msg"></p>
-    <ul id="task-list"></ul>
+      <form id="task-form">
+        <label for="task-input" class="input-label">New Task</label>
+        <input type="text" id="task-input" placeholder="e.g. Finish lab report..." />
+        <p id="form-error" class="error-text"></p>
+        <button type="submit">+ Add Task</button>
+      </form>
+    </aside>
+
+    <!-- Right Panel: Task List and Status Messages -->
+    <main class="board-panel">
+      <h2 class="board-title">Your Tasks</h2>
+      <p id="status-msg" class="status-msg"></p>
+      <ul id="task-list"></ul>
+    </main>
   </div>
 
   <script type="module" src="js/main.js"></script>
